@@ -51,7 +51,7 @@
   function fill(s) {
     if (!s) return "";
     const n = displayName();
-    return s.replace(/\{name\}/g, n || "...");
+    return s.replace(/\{name\}/g, n || "___");
   }
 
   // phrase bank
@@ -337,6 +337,10 @@
     else if (name === "settings") app.innerHTML = settingsScreen();
     else app.innerHTML = homeScreen();
     bind();
+    if (view.name === "lesson" || view.name === "talk") {
+      const chat = app.querySelector(".chat");
+      if (chat && chat.lastElementChild) chat.lastElementChild.scrollIntoView({ block: "center" });
+    }
   }
 
   // ---------- screens ----------
